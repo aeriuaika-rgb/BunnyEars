@@ -1,0 +1,33 @@
+name: build
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: windows-2022
+    env:
+      PLUGIN_SDK_DIR: ${{ github.workspace }}\plugin-sdk
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: DK22Pac/plugin-sdk
+          path: plugin-sdk
+      - uses: ilammy/msvc-dev-cmd@v1
+        with:
+          arch: x86
+      - name: Список файлов plugin-sdk
+        shell: cmd
+        run: dir plugin-sdk
+      - name: Сборка plugin-sdk
+        shell: cmd
+        run: |
+          cd plugin-sdk
+          tools\premake\premake5.exe vs2022
+          msbuild plugin_sa\plugin_sa.vcxproj /p:Configuration=Release /p:Platform=Win32
+      - name: Сборка BunnyEars.asi
+        shell: cmd
+        run: |
+          cl /LD /MT /O2 /EHsc /std:c++17 /D_CRT_SECURE_NO_WARNINGS /D_USE_MATH_DEFINES /DGTASA /DPLUGIN_SGV_10US /DRW /I"%PLUGIN_SDK_DIR%\plugin_sa" /I"%PLUGIN_SDK_DIR%\plugin_sa\game_sa" /I"%PLUGIN_SDK_DIR%\shared" /I"%PLUGIN_SDK_DIR%\shared\game" BunnyEars.cpp /link /OUT:BunnyEars.asi "%PLUGIN_SDK_DIR%\output\lib\plugin.lib"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: BunnyEars
+          path: BunnyEars.asi
