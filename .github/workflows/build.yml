@@ -20,10 +20,11 @@ jobs:
       - name: Сборка plugin-sdk
         shell: cmd
         run: |
-          echo === ищем premake и проекты ===
-          dir /s /b plugin-sdk\premake5.lua plugin-sdk\*.sln plugin-sdk\plugin_sa.vcxproj plugin-sdk\premake5.exe
-          echo === содержимое tools ===
-          dir /s /b plugin-sdk\tools
+          cd plugin-sdk\tools\premake
+          premake5.exe vs2022
+          cd ..\..
+          echo === что сгенерировалось ===
+          dir /s /b *.sln *.vcxproj
           exit /b 1
       - name: Сборка BunnyEars.asi
         shell: cmd
