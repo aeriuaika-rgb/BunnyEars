@@ -14,18 +14,15 @@ jobs:
       - uses: ilammy/msvc-dev-cmd@v1
         with:
           arch: x86
-      - name: Список файлов plugin-sdk
-        shell: cmd
-        run: dir plugin-sdk
       - name: Сборка plugin-sdk
         shell: cmd
         run: |
           cd plugin-sdk\tools\premake
           premake5.exe vs2022
           cd ..\..
-          echo === что сгенерировалось ===
-          dir /s /b *.sln *.vcxproj
-          exit /b 1
+          msbuild plugin_sa\Plugin_SA.vcxproj /p:Configuration=Release /p:Platform=Win32 /m
+          echo === где лежат lib ===
+          dir /s /b *.lib
       - name: Сборка BunnyEars.asi
         shell: cmd
         run: |
