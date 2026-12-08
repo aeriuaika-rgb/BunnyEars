@@ -26,7 +26,9 @@ jobs:
       - name: Сборка BunnyEars.asi
         shell: cmd
         run: |
-          cl /LD /MT /O2 /EHsc /std:c++17 /D_CRT_SECURE_NO_WARNINGS /D_USE_MATH_DEFINES /DGTASA /DPLUGIN_SGV_10US /DRW /I"%PLUGIN_SDK_DIR%\plugin_sa" /I"%PLUGIN_SDK_DIR%\plugin_sa\game_sa" /I"%PLUGIN_SDK_DIR%\shared" /I"%PLUGIN_SDK_DIR%\shared\game" BunnyEars.cpp /link /OUT:BunnyEars.asi "%PLUGIN_SDK_DIR%\output\lib\plugin.lib"
+          echo === где лежат lib ===
+          dir /s /b plugin-sdk\*.lib
+          cl /LD /MT /O2 /EHsc /std:c++20 /D_CRT_SECURE_NO_WARNINGS /D_USE_MATH_DEFINES /DGTASA /DPLUGIN_SGV_10US /DRW /I"%PLUGIN_SDK_DIR%\plugin_sa" /I"%PLUGIN_SDK_DIR%\plugin_sa\game_sa" /I"%PLUGIN_SDK_DIR%\shared" /I"%PLUGIN_SDK_DIR%\shared\game" /I"%PLUGIN_SDK_DIR%\injector" /I"%PLUGIN_SDK_DIR%\hooking" /I"%PLUGIN_SDK_DIR%\safetyhook" /I"%PLUGIN_SDK_DIR%\modutils" BunnyEars.cpp /link /OUT:BunnyEars.asi "%PLUGIN_SDK_DIR%\output\lib\plugin.lib"
       - uses: actions/upload-artifact@v4
         with:
           name: BunnyEars
